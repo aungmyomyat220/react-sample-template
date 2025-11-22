@@ -1,11 +1,10 @@
 import './App.css'
-import MaZon from './views/ma-zon'
 
 function App() {
 
   return (
-    <MaZon />
+    <div>Hello World</div>
   )
-}
+} 
 
 export default App
