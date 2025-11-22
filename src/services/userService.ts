@@ -1,29 +1,13 @@
 import http from '../utils/http';
+import type { ApiResponse } from '../types/api';
+import type {
+  CreateUserPayload,
+  CreateUserResponse,
+  User,
+  UsersResponse,
+} from '../types/user';
 
-export interface User {
-  id: number;
-  username: string;
-  createdAt?: string;
-  updatedAt?: string;
-  [key: string]: unknown;
-}
-
-export interface CreateUserPayload {
-  username: string;
-  password: string;
-}
-
-interface ApiResponse<T> {
-  status: 'success' | 'error';
-  errorCode: string | null;
-  message?: string;
-  data: T;
-}
-
-type UsersResponse = ApiResponse<{ users: User[] }>;
-type CreateUserResponse = ApiResponse<{ user: User }>;
-
-const ensureSuccess = <T,>(response: ApiResponse<T>) => {
+const ensureSuccess = <T,>(response: ApiResponse<T>): T => {
   if (response.status !== 'success') {
     throw new Error(response.message ?? 'Request failed');
   }
@@ -31,12 +15,14 @@ const ensureSuccess = <T,>(response: ApiResponse<T>) => {
   return response.data;
 };
 
-export const getUsers = async () => {
-  const { data } = await http.get<UsersResponse>('/users');
-  return ensureSuccess(data).users;
+export const getUsers = async (): Promise<User[]> => {
+  const response = await http.get<UsersResponse>('/users');
+  const { users } = ensureSuccess(response.data);
+  return users;
 };
 
-export const createUser = async (payload: CreateUserPayload) => {
-  const { data } = await http.post<CreateUserResponse>('/users', payload);
-  return ensureSuccess(data).user;
+export const createUser = async (payload: CreateUserPayload): Promise<User> => {
+  const response = await http.post<CreateUserResponse>('/users', payload);
+  const { user } = ensureSuccess(response.data);
+  return user;
 };

@@ -1,16 +1,7 @@
 import http from '../utils/http';
+import type { LoginPayload, LoginResponse } from '../types/auth';
 
-export interface LoginPayload {
-  username: string;
-  password: string;
-}
-
-export interface LoginResponse {
-  token: string;
-  [key: string]: unknown;
-}
-
-export const login = async (payload: LoginPayload) => {
-  const { data } = await http.post<LoginResponse>('/login', payload);
-  return data;
+export const login = async (payload: LoginPayload): Promise<LoginResponse> => {
+  const response = await http.post<LoginResponse>('/login', payload);
+  return response.data;
 };

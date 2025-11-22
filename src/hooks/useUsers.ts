@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { createUser, getUsers, type CreateUserPayload, type User } from '../services/userService';
+import { createUser, getUsers } from '../services/userService';
+import type { CreateUserPayload, User } from '../types/user';
 import { getErrorMessage } from '../utils/errors';
 import { useNotificationContext } from '../providers/NotificationProvider';
 

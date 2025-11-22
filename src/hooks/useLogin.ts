@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
-import { login, type LoginPayload, type LoginResponse } from '../services/authService';
+import { login } from '../services/authService';
+import type { LoginPayload, LoginResponse } from '../types/auth';
 
 const useLogin = () => {
   return useMutation<LoginResponse, Error, LoginPayload>({
